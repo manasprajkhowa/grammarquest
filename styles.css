@@ -80,3 +80,13 @@ body{background:radial-gradient(ellipse at 82% 0%,rgba(133,119,225,.075),transpa
 @media(max-width:900px){.page-content{padding-top:30px}.site-credit{padding:16px 22px}}
 @media(max-width:620px){.site-credit{padding:15px 14px;flex-direction:column;align-items:flex-start;gap:10px}.credit-note{font-size:9px}.panel{padding:16px}.stat-card{border-radius:13px}}
 @media(prefers-reduced-motion:reduce){.stat-card,.panel,.lesson-card,.game-card,.primary-button,.outline-button{transition:none}}
+
+/* Expanded lesson study notes and example library */
+.study-tip-card{margin:0 0 18px;padding:20px 22px;border:1px solid rgba(129,108,220,.22);border-radius:16px;background:linear-gradient(135deg,rgba(117,94,204,.09),rgba(75,145,176,.06))}
+.study-tip-card>span{display:block;margin-bottom:9px;color:var(--accent,#8b75dc);font-size:.7rem;font-weight:800;letter-spacing:.12em}
+.study-tip-card p{margin:0;line-height:1.8;color:var(--text,#293044)}
+.examples-box .example-row{padding:16px 18px;gap:18px}
+.examples-box .example-main strong{display:block;line-height:1.55}
+.examples-box .example-main small{display:block;margin-top:5px;line-height:1.6}
+.examples-box .example-row>span{max-width:38%;line-height:1.65}
+@media(max-width:640px){.study-tip-card{padding:16px}.examples-box .example-row{align-items:flex-start;flex-direction:column;gap:8px}.examples-box .example-row>span{max-width:100%}}
