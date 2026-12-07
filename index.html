@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b35">
+  <meta name="description" content="GrammarQuest — a bilingual English grammar learning platform with lessons, quizzes, games, speaking practice and progress tracking.">
+  <title>GrammarQuest — Learn English with confidence</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="GrammarQuest home">
+        <span class="brand-mark" aria-hidden="true"><span>G</span><i>Q</i></span>
+        <span class="brand-copy"><strong>GrammarQuest</strong><small>LANGUAGE • LEARNING • GROWTH</small></span>
+      </a>
+
+      <div class="sidebar-label" data-i18n="workspace">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span><span data-i18n="dashboard">Dashboard</span></button>
+        <button class="nav-item" data-view="learn"><span class="nav-icon">▤</span><span data-i18n="learningPath">Learning path</span><span class="nav-count" id="navLessonCount">20</span></button>
+        <button class="nav-item" data-view="practice"><span class="nav-icon">✳</span><span data-i18n="dailyPractice">Daily practice</span></button>
+        <button class="nav-item" data-view="games"><span class="nav-icon">♧</span><span data-i18n="grammarGames">Grammar games</span><span class="nav-dot"></span></button>
+        <button class="nav-item" data-view="speaking"><span class="nav-icon">◖</span><span data-i18n="speakingLab">Speaking lab</span></button>
+      </nav>
+
+      <div class="sidebar-label library-label" data-i18n="yourLearning">YOUR LEARNING</div>
+      <div class="sidebar-progress-card">
+        <div class="sidebar-progress-head"><span data-i18n="courseProgress">Course progress</span><strong id="sidebarProgressText">0%</strong></div>
+        <div class="progress-track"><span id="sidebarProgressBar" style="width:0%"></span></div>
+        <p><span id="sidebarCompleted">0</span> <span data-i18n="of">of</span> 20 <span data-i18n="lessonsCompleted">lessons completed</span></p>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="mini-streak"><span class="flame">♨</span><div><strong id="sidebarStreak">0 day streak</strong><small data-i18n="keepShowingUp">Keep showing up!</small></div></div>
+        <button class="profile-button" id="profileButton" aria-label="Edit learner profile">
+          <span class="avatar">G</span><span class="profile-copy"><strong id="profileName">Grammar learner</strong><small data-i18n="personalJourney">Your learning journey</small></span><span class="profile-more">•••</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span data-i18n="workspace">WORKSPACE</span><b>/</b><strong id="breadcrumbCurrent">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <div class="language-switch" aria-label="Choose language"><button class="lang-btn active" data-lang="en">EN</button><button class="lang-btn" data-lang="as">অসমীয়া</button></div>
+          <div class="top-stat"><span class="xp-icon">✦</span><div><strong id="topXP">0 XP</strong><small data-i18n="totalXP">TOTAL XP</small></div></div>
+          <div class="top-stat streak-stat"><span class="streak-icon">♨</span><div><strong id="topStreak">0 days</strong><small data-i18n="currentStreak">CURRENT STREAK</small></div></div>
+        </div>
+      </header>
+
+      <div class="page-content" id="pageContent" tabindex="-1">
+        <section class="view active" id="view-dashboard" aria-labelledby="welcomeTitle">
+          <div class="welcome-row">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="yourPersonalLanguageStudio">YOUR PERSONAL LANGUAGE STUDIO</span></div><h1 id="welcomeTitle">Make every word <em>count.</em></h1><p class="welcome-subtitle" data-i18n="dashboardIntro">Build clear, confident English — one small win at a time.</p></div>
+            <div class="date-pill"><span>◷</span><span id="todayDate"></span></div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-content"><div class="hero-kicker"><span class="sparkle">✦</span><span data-i18n="todaysJourney">TODAY'S JOURNEY</span></div><h2 data-i18n="heroTitle">A little practice.<br> A lot of progress.</h2><p data-i18n="heroBody">Your next confident sentence is only a lesson away. Keep your momentum going.</p><button class="primary-button" data-action="continue"><span data-i18n="continueLearning">Continue learning</span><span>↗</span></button><div class="hero-meta"><span>◉ <b id="heroCompleted">0/20</b> <span data-i18n="lessonsDone">lessons done</span></span><span>✦ <b id="heroXP">0 XP</b> <span data-i18n="earnedSoFar">earned so far</span></span></div></div>
+            <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="book-stack"><div class="book book-back"></div><div class="book book-front"><span>ABC</span><i>✦</i><small>THE ART OF<br>LANGUAGE</small></div><div class="book-page"></div></div><div class="floating-card float-one"><span>✓</span><div><b>Well done!</b><small>One step forward</small></div></div><div class="floating-card float-two"><span>✦</span><b>+20 XP</b></div><div class="tiny-star star-a">✧</div><div class="tiny-star star-b">✦</div></div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon purple">✦</div><div><span data-i18n="totalExperience">Total experience</span><strong id="statXP">0 <small>XP</small></strong><small class="stat-note" data-i18n="everyAnswerCounts">Every answer counts</small></div><span class="stat-spark">⌁</span></article>
+            <article class="stat-card"><div class="stat-icon orange">♨</div><div><span data-i18n="dayStreak">Day streak</span><strong id="statStreak">0 <small>days</small></strong><small class="stat-note" data-i18n="practiceDaily">Practice daily to grow</small></div><span class="stat-spark">⌁</span></article>
+            <article class="stat-card"><div class="stat-icon green">✓</div><div><span data-i18n="lessonsMastered">Lessons mastered</span><strong id="statLessons">0 <small>/ 20</small></strong><small class="stat-note" data-i18n="steadyProgress">Steady progress wins</small></div><span class="stat-spark">⌁</span></article>
+            <article class="stat-card"><div class="stat-icon blue">◎</div><div><span data-i18n="quizAccuracy">Quiz accuracy</span><strong id="statAccuracy">—</strong><small class="stat-note" data-i18n="keepLearning">Keep learning to improve</small></div><span class="stat-spark">⌁</span></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel continue-panel"><div class="panel-heading"><div><span class="section-kicker" data-i18n="PICK_UP_WHERE_YOU_LEFT_OFF">PICK UP WHERE YOU LEFT OFF</span><h3 data-i18n="continueYourJourney">Continue your journey</h3></div><button class="text-link" data-action="all-lessons"><span data-i18n="viewAll">View all</span> ↗</button></div><div id="continueLesson" class="continue-lesson"></div></section>
+            <section class="panel daily-panel"><div class="panel-heading"><div><span class="section-kicker" data-i18n="A_FRESH_CHALLENGE">A FRESH CHALLENGE</span><h3 data-i18n="dailyChallenge">Daily challenge</h3></div><span class="challenge-icon">✳</span></div><div class="daily-date"><strong id="dailyDay">07</strong><span><b id="dailyWeekday">MONDAY</b><small data-i18n="oneQuestionToKeepYouSharp">One question to keep you sharp</small></span></div><p id="dailyPrompt" class="daily-prompt"></p><div id="dailyOptions" class="daily-options"></div><div id="dailyFeedback" class="feedback-line" aria-live="polite"></div><button class="outline-button full-button" id="dailySubmit" data-i18n="checkAnswer">Check answer</button></section>
+          </div>
+
+          <div class="dashboard-grid lower-grid">
+            <section class="panel progress-panel"><div class="panel-heading"><div><span class="section-kicker" data-i18n="YOUR_OVERVIEW">YOUR OVERVIEW</span><h3 data-i18n="learningProgress">Learning progress</h3></div><span class="muted-label" data-i18n="allTime">ALL TIME</span></div><div class="progress-overview"><div class="donut-wrap"><div class="donut" id="progressDonut"><div><strong id="donutPercent">0%</strong><small data-i18n="complete">complete</small></div></div></div><div class="progress-legend"><div><span class="legend-dot completed-dot"></span><span data-i18n="completed">Completed</span><b id="legendCompleted">0</b></div><div><span class="legend-dot remaining-dot"></span><span data-i18n="remaining">Remaining</span><b id="legendRemaining">20</b></div><p data-i18n="smallStepsBigResults">Small steps lead to big results.</p></div></div></section>
+            <section class="panel badges-panel"><div class="panel-heading"><div><span class="section-kicker" data-i18n="MILESTONES">MILESTONES</span><h3 data-i18n="yourBadges">Your badges</h3></div><button class="text-link" data-action="badges"><span data-i18n="seeAll">See all</span> ↗</button></div><div class="badge-row" id="badgePreview"></div></section>
+          </div>
+          <footer class="page-footer"><span>GrammarQuest <b>•</b> <span data-i18n="learnEveryDay">Learn a little. Grow every day.</span></span><span data-i18n="madeForCuriousMinds">Made for curious minds, at every age.</span></footer>
+        </section>
+
+        <section class="view" id="view-learn" aria-labelledby="learnTitle">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="YOUR_LEARNING_PATH">YOUR LEARNING PATH</span></div><h1 id="learnTitle" data-i18n="buildYourFoundation">Build your foundation.</h1><p data-i18n="learnIntro">A clear, step-by-step route from the basics to confident, expressive English.</p></div><div class="heading-progress"><strong id="learnProgressNumber">0%</strong><span data-i18n="courseComplete">course complete</span></div></div>
+          <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="lessonSearch" type="search" placeholder="Search grammar topics…" aria-label="Search lessons"></div><div class="filter-pills"><button class="filter-pill active" data-filter="all" data-i18n="allTopics">All topics</button><button class="filter-pill" data-filter="foundation" data-i18n="foundations">Foundations</button><button class="filter-pill" data-filter="intermediate" data-i18n="intermediate">Intermediate</button><button class="filter-pill" data-filter="advanced" data-i18n="advanced">Advanced</button></div></div>
+          <div id="lessonGrid" class="lesson-grid"></div>
+        </section>
+
+        <section class="view" id="view-lesson" aria-labelledby="lessonTitle">
+          <button class="back-link" data-action="back-learn">← <span data-i18n="backToLearningPath">Back to learning path</span></button>
+          <div id="lessonDetail"></div>
+        </section>
+
+        <section class="view" id="view-practice" aria-labelledby="practiceTitle">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="BUILD_A_DAILY_HABIT">BUILD A DAILY HABIT</span></div><h1 id="practiceTitle" data-i18n="practiceMakesProgress">Practice makes progress.</h1><p data-i18n="practiceIntro">Short, focused sessions help grammar become second nature.</p></div></div>
+          <div class="practice-hero"><div class="practice-hero-icon">✳</div><div><span class="section-kicker" data-i18n="YOUR_DAILY_GOAL">YOUR DAILY GOAL</span><h2 data-i18n="tenMinutesBetterEnglish">10 minutes to better English</h2><p data-i18n="practiceHeroText">Answer a fresh set of questions across grammar topics. Your daily effort builds your streak.</p></div><div class="goal-ring" id="dailyGoalRing"><strong id="goalCount">0/5</strong><small data-i18n="answered">answered</small></div></div>
+          <div class="practice-layout"><section class="panel practice-quiz-panel"><div class="panel-heading"><div><span class="section-kicker" data-i18n="MIXED_GRAMMAR_SET">MIXED GRAMMAR SET</span><h3 data-i18n="todaysPractice">Today's practice</h3></div><span class="question-count" id="practiceCounter">Question 1 of 5</span></div><div id="practiceQuestion"></div></section><aside class="panel practice-tips"><span class="section-kicker" data-i18n="STUDY_SMARTER">STUDY SMARTER</span><h3 data-i18n="aGoodHabit">A good habit beats a long session.</h3><div class="tip-item"><span>01</span><p data-i18n="tipOne">Read the full sentence before choosing an answer.</p></div><div class="tip-item"><span>02</span><p data-i18n="tipTwo">Notice the subject and the verb. They work as a team.</p></div><div class="tip-item"><span>03</span><p data-i18n="tipThree">Review mistakes. They show you what to learn next.</p></div><div class="tip-note">✦ <span data-i18n="tipNote">Consistency is more powerful than perfection.</span></div></aside></div>
+        </section>
+
+        <section class="view" id="view-games" aria-labelledby="gamesTitle">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="PLAY_TO_LEARN">PLAY TO LEARN</span></div><h1 id="gamesTitle" data-i18n="makeGrammarPlayful">Make grammar playful.</h1><p data-i18n="gamesIntro">Train your grammar instincts with quick games and friendly challenges.</p></div></div>
+          <div class="games-grid"><article class="game-card game-featured"><div class="game-art sentence-art"><span class="art-card">The cat <b>are</b> happy.</span><span class="art-pencil">✎</span><span class="art-spark">✦</span></div><div class="game-card-copy"><span class="game-tag" data-i18n="QUICK_CHALLENGE">QUICK CHALLENGE</span><h3 data-i18n="sentenceRescue">Sentence Rescue</h3><p data-i18n="sentenceRescueDesc">Spot the grammar mistake and rescue the sentence before time runs out.</p><button class="primary-button" data-game="rescue"><span data-i18n="playNow">Play now</span> ↗</button></div></article>
+            <article class="game-card"><div class="game-art word-art"><div class="word-orbit">NOUN</div><span>VERB</span><b>ADJ</b><i>ADV</i></div><div class="game-card-copy"><span class="game-tag" data-i18n="WORD_CLASS_GAME">WORD CLASS GAME</span><h3 data-i18n="wordDetective">Word Detective</h3><p data-i18n="wordDetectiveDesc">Identify the part of speech and sharpen your word knowledge.</p><button class="outline-button" data-game="detective"><span data-i18n="startGame">Start game</span> ↗</button></div></article>
+            <article class="game-card"><div class="game-art order-art"><span>①</span><span>②</span><span>③</span><div class="order-line">→ →</div></div><div class="game-card-copy"><span class="game-tag" data-i18n="SENTENCE_BUILDER">SENTENCE BUILDER</span><h3 data-i18n="sentenceBuilder">Sentence Builder</h3><p data-i18n="sentenceBuilderDesc">Put mixed-up words in the right order to make a clear sentence.</p><button class="outline-button" data-game="builder"><span data-i18n="startGame">Start game</span> ↗</button></div></article></div>
+          <div class="game-stage panel hidden" id="gameStage" aria-live="polite"></div>
+        </section>
+
+        <section class="view" id="view-speaking" aria-labelledby="speakingTitle">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="SPEAK_WITH_CONFIDENCE">SPEAK WITH CONFIDENCE</span></div><h1 id="speakingTitle" data-i18n="findYourVoice">Find your voice.</h1><p data-i18n="speakingIntro">Listen, repeat, and practise clear English in a supportive space.</p></div></div>
+          <div class="speaking-layout"><section class="panel speaking-card"><div class="speaking-card-top"><span class="section-kicker" data-i18n="PRONUNCIATION_STUDIO">PRONUNCIATION STUDIO</span><span class="mic-status" id="micStatus"><i></i><span data-i18n="READY_TO_PRACTISE">READY TO PRACTISE</span></span></div><div class="sound-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="phrase-label" data-i18n="TODAYS_PHRASE">TODAY'S PHRASE</div><h2 id="speakingPhrase">The more you practise, the more confident you become.</h2><p id="speakingTranslation" class="assamese-note">যিমান বেছি অনুশীলন কৰিবা, সিমানেই আত্মবিশ্বাসী হ'বা।</p><div class="speaking-actions"><button class="primary-button" id="listenButton"><span>◖</span> <span data-i18n="listenToPhrase">Listen to phrase</span></button><button class="outline-button" id="recordButton"><span>●</span> <span data-i18n="startSpeaking">Start speaking</span></button></div><div id="speechResult" class="speech-result" aria-live="polite" data-i18n="yourSpeechWillAppear">Your recognised speech will appear here.</div><div class="speech-controls"><label for="voiceSelect" data-i18n="voice">Voice</label><select id="voiceSelect" aria-label="Choose English voice"><option value="">Default English voice</option></select><label for="speechRate" data-i18n="speed">Speed</label><input id="speechRate" type="range" min="0.65" max="1.15" value="0.9" step="0.05"><span id="rateValue">0.90×</span></div></section>
+            <aside class="panel speaking-guide"><span class="section-kicker" data-i18n="HOW_TO_PRACTISE">HOW TO PRACTISE</span><h3 data-i18n="listenRepeatImprove">Listen. Repeat. Improve.</h3><div class="speaking-step"><span>1</span><div><b data-i18n="listenCarefully">Listen carefully</b><p data-i18n="listenCarefullyDesc">Hear the sentence at a comfortable pace.</p></div></div><div class="speaking-step"><span>2</span><div><b data-i18n="speakClearly">Speak clearly</b><p data-i18n="speakClearlyDesc">Repeat the phrase naturally, not too quickly.</p></div></div><div class="speaking-step"><span>3</span><div><b data-i18n="reviewYourAttempt">Review your attempt</b><p data-i18n="reviewYourAttemptDesc">Compare the words and try again.</p></div></div><div class="browser-note">ⓘ <span data-i18n="speechBrowserNote">Speech recognition depends on your browser and microphone permissions. Chrome or Edge usually offers the best support.</span></div></aside></div>
+          <section class="panel phrase-list-panel"><div class="panel-heading"><div><span class="section-kicker" data-i18n="PRACTISE_IN_SMALL_STEPS">PRACTISE IN SMALL STEPS</span><h3 data-i18n="morePracticePhrases">More practice phrases</h3></div></div><div class="phrase-list" id="phraseList"></div></section>
+        </section>
+
+        <section class="view" id="view-badges" aria-labelledby="badgesTitle">
+          <button class="back-link" data-action="back-dashboard">← <span data-i18n="backToDashboard">Back to dashboard</span></button><div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="CELEBRATE_YOUR_PROGRESS">CELEBRATE YOUR PROGRESS</span></div><h1 id="badgesTitle" data-i18n="everyMilestoneMatters">Every milestone matters.</h1><p data-i18n="badgesIntro">Earn badges by showing up, practising consistently, and mastering new skills.</p></div></div><div id="allBadges" class="all-badges-grid"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <div class="modal-backdrop hidden" id="profileModal"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle"><button class="modal-close" data-action="close-profile" aria-label="Close">×</button><span class="section-kicker" data-i18n="MAKE_IT_YOURS">MAKE IT YOURS</span><h2 id="profileModalTitle" data-i18n="yourLearningProfile">Your learning profile</h2><label for="learnerName" data-i18n="displayName">Display name</label><input id="learnerName" maxlength="30" placeholder="Grammar learner"><div class="modal-actions"><button class="outline-button" data-action="close-profile" data-i18n="cancel">Cancel</button><button class="primary-button" id="saveProfile" data-i18n="saveProfile">Save profile</button></div></div></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
